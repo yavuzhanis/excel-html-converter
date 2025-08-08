@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Excel'den Dönüştürülen Tablo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .excel-container {
+      overflow-x: auto;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background-color: #fff;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      th {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+      }
+
+      td:before {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        content: attr(data-label);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="excel-container">
+    <table class="dataframe excel-table">
+      <thead>
+        <tr style="text-align: right;">
+          <th>PROGRAM KODU</th>
+          <th>PROGRAM ADI</th>
+          <th>ÖĞR. SÜRE</th>
+          <th>PUAN TÜRÜ</th>
+          <th>GENEL KONT.</th>
+          <th>ŞEHİT GAZİ YAK.
+            KONT.</th>
+          <th>DEPREMZEDE ADAY
+            KONT.</th>
+          <th>ÖZEL KOŞUL VE AÇIKLAMALAR</th>
+          <th>2024-YKS
+            BAŞARI
+            SIRASI</th>
+          <th>2024-YKS
+            EN KÜÇÜK
+            PUANI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>203852139</td>
+          <td>Bilgi Güvenliği Teknolojisi (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64, 320</td>
+          <td>340497</td>
+          <td>280.39540</td>
+        </tr>
+        <tr>
+          <td>203852146</td>
+          <td>Bilgi Güvenliği Teknolojisi (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>51</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64, 320</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852153</td>
+          <td>Bilişim Sistemleri ve Teknolojileri (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64, 320</td>
+          <td>316966</td>
+          <td>285.88317</td>
+        </tr>
+        <tr>
+          <td>203852160</td>
+          <td>Bilişim Sistemleri ve Teknolojileri (%50\nİndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>51</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64, 320</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852167</td>
+          <td>Veri Bilimi ve Analitiği (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852174</td>
+          <td>Veri Bilimi ve Analitiği (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852181</td>
+          <td>Yapay Zeka ve Makine Öğrenmesi (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852188</td>
+          <td>Yapay Zeka ve Makine Öğrenmesi (%25\nİndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852195</td>
+          <td>Yazılım Geliştirme (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64, 320</td>
+          <td>290119</td>
+          <td>292.78126</td>
+        </tr>
+        <tr>
+          <td>203852202</td>
+          <td>Yazılım Geliştirme (%25 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>64</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64, 320</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203852209</td>
+          <td>Yönetim Bilişim Sistemleri (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>215297</td>
+          <td>324.40298</td>
+        </tr>
+        <tr>
+          <td>203852216</td>
+          <td>Yönetim Bilişim Sistemleri (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851896</td>
+          <td>Diş Hekimliği (Ücretli)</td>
+          <td>5</td>
+          <td>SAY</td>
+          <td>76</td>
+          <td></td>
+          <td></td>
+          <td>18, 64, 147</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851897</td>
+          <td>Diş Hekimliği (Burslu)</td>
+          <td>5</td>
+          <td>SAY</td>
+          <td>12</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64, 147</td>
+          <td>42615</td>
+          <td>444.60862</td>
+        </tr>
+        <tr>
+          <td>203852223</td>
+          <td>İngiliz Dili ve Edebiyatı (İngilizce) (Burslu)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 22, 23,\n24, 64</td>
+          <td>32745</td>
+          <td>380.43918</td>
+        </tr>
+        <tr>
+          <td>203852230</td>
+          <td>İngiliz Dili ve Edebiyatı (İngilizce) (%50\nİndirimli)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 22, 23,\n24, 64</td>
+          <td>133882</td>
+          <td>208.68056</td>
+        </tr>
+        <tr>
+          <td>203852237</td>
+          <td>İngilizce Mütercim ve Tercümanlık (Burslu)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 22, 24,\n34, 64</td>
+          <td>30726</td>
+          <td>385.00217</td>
+        </tr>
+        <tr>
+          <td>203852244</td>
+          <td>İngilizce Mütercim ve Tercümanlık (%50\nİndirimli)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 22, 24,\n34, 64</td>
+          <td>131074</td>
+          <td>212.61772</td>
+        </tr>
+        <tr>
+          <td>203852258</td>
+          <td>Psikoloji (Ücretli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>60</td>
+          <td></td>
+          <td></td>
+          <td>18, 64</td>
+          <td>1279886</td>
+          <td>217.65681</td>
+        </tr>
+        <tr>
+          <td>203852251</td>
+          <td>Psikoloji (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>12</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>134586</td>
+          <td>347.00783</td>
+        </tr>
+        <tr>
+          <td>203852265</td>
+          <td>Psikoloji (%25 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>18</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>347416</td>
+          <td>300.33185</td>
+        </tr>
+        <tr>
+          <td>203852272</td>
+          <td>Siyaset Bilimi ve Kamu Yönetimi (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>594154</td>
+          <td>270.74824</td>
+        </tr>
+        <tr>
+          <td>203852279</td>
+          <td>Siyaset Bilimi ve Kamu Yönetimi (%50\nİndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1702660</td>
+          <td>160.92949</td>
+        </tr>
+        <tr>
+          <td>203852286</td>
+          <td>Siyaset Bilimi ve Uluslararası İlişkiler\n(İngilizce) (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 22, 23,\n24, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852293</td>
+          <td>Siyaset Bilimi ve Uluslararası İlişkiler\n(İngilizce) (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>31</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 22, 23,\n24, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852300</td>
+          <td>Türk Dili ve Edebiyatı (Burslu)</td>
+          <td>4</td>
+          <td>SÖZ</td>
+          <td>3</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>219235</td>
+          <td>330.10984</td>
+        </tr>
+        <tr>
+          <td>203852307</td>
+          <td>Türk Dili ve Edebiyatı (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SÖZ</td>
+          <td>25</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851992</td>
+          <td>Grafik Tasarımı (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>483566</td>
+          <td>282.52915</td>
+        </tr>
+        <tr>
+          <td>203851999</td>
+          <td>Grafik Tasarımı (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203852069</td>
+          <td>İç Mimarlık ve Çevre Tasarımı (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>3</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>228617</td>
+          <td>321.44232</td>
+        </tr>
+        <tr>
+          <td>203852076</td>
+          <td>İç Mimarlık ve Çevre Tasarımı (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>22</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>589369</td>
+          <td>271.23223</td>
+        </tr>
+        <tr>
+          <td>203851904</td>
+          <td>Şehir ve Bölge Planlama (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>555494</td>
+          <td>247.27693</td>
+        </tr>
+        <tr>
+          <td>203851905</td>
+          <td>Şehir ve Bölge Planlama (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1182463</td>
+          <td>193.03409</td>
+        </tr>
+        <tr>
+          <td>203851851</td>
+          <td>Beslenme ve Diyetetik (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>4</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>300254</td>
+          <td>290.07379</td>
+        </tr>
+        <tr>
+          <td>203851964</td>
+          <td>Beslenme ve Diyetetik (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>31</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td>650311</td>
+          <td>237.98595</td>
+        </tr>
+        <tr>
+          <td>203851857</td>
+          <td>Çocuk Gelişimi (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>270271</td>
+          <td>313.11894</td>
+        </tr>
+        <tr>
+          <td>203851971</td>
+          <td>Çocuk Gelişimi (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>49</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851879</td>
+          <td>Dil ve Konuşma Terapisi (Ücretli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 64</td>
+          <td>619611</td>
+          <td>240.82730</td>
+        </tr>
+        <tr>
+          <td>203851880</td>
+          <td>Dil ve Konuşma Terapisi (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>130568</td>
+          <td>361.11596</td>
+        </tr>
+        <tr>
+          <td>203851882</td>
+          <td>Dil ve Konuşma Terapisi (%25 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>58</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td>519182</td>
+          <td>251.40316</td>
+        </tr>
+        <tr>
+          <td>203852006</td>
+          <td>Ebelik (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 31,\n64</td>
+          <td>241076</td>
+          <td>307.81529</td>
+        </tr>
+        <tr>
+          <td>203852013</td>
+          <td>Ebelik (%25 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 31,\n64</td>
+          <td>627477</td>
+          <td>240.08490</td>
+        </tr>
+        <tr>
+          <td>203851854</td>
+          <td>Fizyoterapi ve Rehabilitasyon (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>323773</td>
+          <td>284.24429</td>
+        </tr>
+        <tr>
+          <td>203851978</td>
+          <td>Fizyoterapi ve Rehabilitasyon (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>747237</td>
+          <td>229.91210</td>
+        </tr>
+        <tr>
+          <td>203852020</td>
+          <td>Hemşirelik (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>177068</td>
+          <td>334.10661</td>
+        </tr>
+        <tr>
+          <td>203852027</td>
+          <td>Hemşirelik (%25 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td>446297</td>
+          <td>261.11036</td>
+        </tr>
+        <tr>
+          <td>203851906</td>
+          <td>Odyoloji (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>350613</td>
+          <td>278.18115</td>
+        </tr>
+        <tr>
+          <td>203851985</td>
+          <td>Odyoloji (%50 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td>1304659</td>
+          <td>164.39498</td>
+        </tr>
+        <tr>
+          <td>203851860</td>
+          <td>Gastronomi ve Mutfak Sanatları (Burslu)</td>
+          <td>4</td>
+          <td>SÖZ</td>
+          <td>13</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>69242</td>
+          <td>376.64498</td>
+        </tr>
+        <tr>
+          <td>203851861</td>
+          <td>Gastronomi ve Mutfak Sanatları (%50\nİndirimli)</td>
+          <td>4</td>
+          <td>SÖZ</td>
+          <td>85</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td>1286306</td>
+          <td>204.60805</td>
+        </tr>
+        <tr>
+          <td>203851894</td>
+          <td>Havacılık Elektrik ve Elektroniği (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>144054</td>
+          <td>352.50629</td>
+        </tr>
+        <tr>
+          <td>203852034</td>
+          <td>Havacılık Elektrik ve Elektroniği (%25\nİndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>59</td>
+          <td></td>
+          <td></td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>482382</td>
+          <td>256.01007</td>
+        </tr>
+        <tr>
+          <td>203851898</td>
+          <td>Havacılık Yönetimi (Burslu)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>10</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>232545</td>
+          <td>320.58334</td>
+        </tr>
+        <tr>
+          <td>203851899</td>
+          <td>Havacılık Yönetimi (%50 İndirimli)</td>
+          <td>4</td>
+          <td>EA</td>
+          <td>59</td>
+          <td></td>
+          <td></td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>1149204</td>
+          <td>226.85914</td>
+        </tr>
+        <tr>
+          <td>203852041</td>
+          <td>Turizm Rehberliği (Burslu)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1, 18, 21, 64</td>
+          <td>45462</td>
+          <td>353.15665</td>
+        </tr>
+        <tr>
+          <td>203852048</td>
+          <td>Turizm Rehberliği (%50 İndirimli)</td>
+          <td>4</td>
+          <td>DİL</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>1, 18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851900</td>
+          <td>Uçak Gövde ve Motor Bakımı (Burslu)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>117808</td>
+          <td>370.14234</td>
+        </tr>
+        <tr>
+          <td>203851901</td>
+          <td>Uçak Gövde ve Motor Bakımı (%25 İndirimli)</td>
+          <td>4</td>
+          <td>SAY</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>1, 10, 18, 21,\n64</td>
+          <td>401453</td>
+          <td>268.40426</td>
+        </tr>
+        <tr>
+          <td>203851219</td>
+          <td>Ağız ve Diş Sağlığı (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>513837</td>
+          <td>335.64613</td>
+        </tr>
+        <tr>
+          <td>203851809</td>
+          <td>Ağız ve Diş Sağlığı (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1754349</td>
+          <td>244.21222</td>
+        </tr>
+        <tr>
+          <td>203851237</td>
+          <td>Ameliyathane Hizmetleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>596689</td>
+          <td>325.96745</td>
+        </tr>
+        <tr>
+          <td>203851811</td>
+          <td>Ameliyathane Hizmetleri (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2141318</td>
+          <td>223.00429</td>
+        </tr>
+        <tr>
+          <td>203851361</td>
+          <td>Anestezi (Ücretli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>18, 64</td>
+          <td>1406966</td>
+          <td>264.53564</td>
+        </tr>
+        <tr>
+          <td>203851379</td>
+          <td>Anestezi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>380575</td>
+          <td>355.21016</td>
+        </tr>
+        <tr>
+          <td>203851812</td>
+          <td>Anestezi (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1027514</td>
+          <td>289.25812</td>
+        </tr>
+        <tr>
+          <td>203851908</td>
+          <td>Bilgisayar Programcılığı (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>763368</td>
+          <td>309.85797</td>
+        </tr>
+        <tr>
+          <td>203851909</td>
+          <td>Bilgisayar Programcılığı (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>203851910</td>
+          <td>Bilgisayar Programcılığı (Uzaktan Öğretim) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>26</td>
+          <td>4.0</td>
+          <td>1.0</td>
+          <td>7, 8, 18, 21, 64</td>
+          <td>989138</td>
+          <td>292.00694</td>
+        </tr>
+        <tr>
+          <td>203851911</td>
+          <td>Bilgisayar Programcılığı (Uzaktan Öğretim) (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>170</td>
+          <td></td>
+          <td></td>
+          <td>7, 8, 18, 21, 64</td>
+          <td>2398655</td>
+          <td>208.74669</td>
+        </tr>
+        <tr>
+          <td>203851943</td>
+          <td>Bilişim Güvenliği Teknolojisi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>788102</td>
+          <td>307.71801</td>
+        </tr>
+        <tr>
+          <td>203851950</td>
+          <td>Bilişim Güvenliği Teknolojisi (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2701627</td>
+          <td>185.09587</td>
+        </tr>
+        <tr>
+          <td>203852083</td>
+          <td>Bulut Bilişim Operatörlüğü (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852090</td>
+          <td>Bulut Bilişim Operatörlüğü (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203851785</td>
+          <td>Ceza İnfaz ve Güvenlik Hizmetleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>17, 18, 21, 64</td>
+          <td>899096</td>
+          <td>298.72495</td>
+        </tr>
+        <tr>
+          <td>203851794</td>
+          <td>Ceza İnfaz ve Güvenlik Hizmetleri (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>17, 18, 21, 64</td>
+          <td>2196210</td>
+          <td>220.02512</td>
+        </tr>
+        <tr>
+          <td>203852097</td>
+          <td>Dijital Dönüşüm Elektroniği (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852104</td>
+          <td>Dijital Dönüşüm Elektroniği (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203851722</td>
+          <td>Diş Protez Teknolojisi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>492269</td>
+          <td>338.45586</td>
+        </tr>
+        <tr>
+          <td>203851814</td>
+          <td>Diş Protez Teknolojisi (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1472494</td>
+          <td>260.55881</td>
+        </tr>
+        <tr>
+          <td>203851255</td>
+          <td>Diyaliz (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>683181</td>
+          <td>317.18359</td>
+        </tr>
+        <tr>
+          <td>203851815</td>
+          <td>Diyaliz (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2131411</td>
+          <td>223.53441</td>
+        </tr>
+        <tr>
+          <td>203851273</td>
+          <td>Fizyoterapi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>640259</td>
+          <td>321.41798</td>
+        </tr>
+        <tr>
+          <td>203851820</td>
+          <td>Fizyoterapi (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2294651</td>
+          <td>214.63047</td>
+        </tr>
+        <tr>
+          <td>203851404</td>
+          <td>İlk ve Acil Yardım (Ücretli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>38</td>
+          <td></td>
+          <td></td>
+          <td>18, 64</td>
+          <td>1455909</td>
+          <td>261.55745</td>
+        </tr>
+        <tr>
+          <td>203851413</td>
+          <td>İlk ve Acil Yardım (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>474404</td>
+          <td>340.84727</td>
+        </tr>
+        <tr>
+          <td>203851821</td>
+          <td>İlk ve Acil Yardım (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>30</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1078244</td>
+          <td>285.70914</td>
+        </tr>
+        <tr>
+          <td>203851929</td>
+          <td>İnsansız Hava Aracı Teknolojisi ve Operatörlüğü (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>489271</td>
+          <td>338.85657</td>
+        </tr>
+        <tr>
+          <td>203851936</td>
+          <td>İnsansız Hava Aracı Teknolojisi ve Operatörlüğü (%25 İndirim</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>51</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2479582</td>
+          <td>203.87930</td>
+        </tr>
+        <tr>
+          <td>203852111</td>
+          <td>Kurumsal Bilişim Uzmanlığı (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852118</td>
+          <td>Kurumsal Bilişim Uzmanlığı (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203851431</td>
+          <td>Odyometri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>9</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>674003</td>
+          <td>318.07846</td>
+        </tr>
+        <tr>
+          <td>203851916</td>
+          <td>Odyometri (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>55</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2417008</td>
+          <td>207.68555</td>
+        </tr>
+        <tr>
+          <td>203851501</td>
+          <td>Optisyenlik (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>579477</td>
+          <td>327.85018</td>
+        </tr>
+        <tr>
+          <td>203851824</td>
+          <td>Optisyenlik (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852125</td>
+          <td>Otonom Sistemler Teknikerliği (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203852132</td>
+          <td>Otonom Sistemler Teknikerliği (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>...</td>
+          <td>----</td>
+        </tr>
+        <tr>
+          <td>203851634</td>
+          <td>Patoloji Laboratuvar Teknikleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>704398</td>
+          <td>315.19240</td>
+        </tr>
+        <tr>
+          <td>203851826</td>
+          <td>Patoloji Laboratuvar Teknikleri (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2356372</td>
+          <td>211.19285</td>
+        </tr>
+        <tr>
+          <td>203851883</td>
+          <td>Radyoterapi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>664563</td>
+          <td>319.00492</td>
+        </tr>
+        <tr>
+          <td>203851884</td>
+          <td>Radyoterapi (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>42</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>2105364</td>
+          <td>224.96053</td>
+        </tr>
+        <tr>
+          <td>203850115</td>
+          <td>Sivil Hava Ulaştırma İşletmeciliği (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 64</td>
+          <td>678679</td>
+          <td>317.62953</td>
+        </tr>
+        <tr>
+          <td>203850954</td>
+          <td>Sivil Hava Ulaştırma İşletmeciliği (İstanbul) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>500473</td>
+          <td>337.36764</td>
+        </tr>
+        <tr>
+          <td>203850275</td>
+          <td>Sivil Hava Ulaştırma İşletmeciliği (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 64</td>
+          <td>2162506</td>
+          <td>221.85610</td>
+        </tr>
+        <tr>
+          <td>203851957</td>
+          <td>Sivil Hava Ulaştırma İşletmeciliği (İstanbul) (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>51</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>1276052</td>
+          <td>272.66116</td>
+        </tr>
+        <tr>
+          <td>203850875</td>
+          <td>Sivil Havacılık Kabin Hizmetleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 64</td>
+          <td>464977</td>
+          <td>342.14753</td>
+        </tr>
+        <tr>
+          <td>203851334</td>
+          <td>Sivil Havacılık Kabin Hizmetleri (İstanbul) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>12</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 64</td>
+          <td>419113</td>
+          <td>348.91447</td>
+        </tr>
+        <tr>
+          <td>203851917</td>
+          <td>Sivil Havacılık Kabin Hizmetleri (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 64</td>
+          <td>1480885</td>
+          <td>260.05709</td>
+        </tr>
+        <tr>
+          <td>203851352</td>
+          <td>Sivil Havacılık Kabin Hizmetleri (İstanbul) (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>76</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 64</td>
+          <td>1343796</td>
+          <td>268.44105</td>
+        </tr>
+        <tr>
+          <td>203851307</td>
+          <td>Tıbbi Görüntüleme Teknikleri (Ücretli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>18</td>
+          <td></td>
+          <td></td>
+          <td>18, 64</td>
+          <td>1849364</td>
+          <td>238.89146</td>
+        </tr>
+        <tr>
+          <td>203851316</td>
+          <td>Tıbbi Görüntüleme Teknikleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>521978</td>
+          <td>334.60609</td>
+        </tr>
+        <tr>
+          <td>203851829</td>
+          <td>Tıbbi Görüntüleme Teknikleri (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>50</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1549571</td>
+          <td>256.00342</td>
+        </tr>
+        <tr>
+          <td>203851652</td>
+          <td>Tıbbi Laboratuvar Teknikleri (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>577967</td>
+          <td>328.01744</td>
+        </tr>
+        <tr>
+          <td>203851830</td>
+          <td>Tıbbi Laboratuvar Teknikleri (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1781056</td>
+          <td>242.70347</td>
+        </tr>
+        <tr>
+          <td>203850151</td>
+          <td>Turist Rehberliği (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>18, 21, 64</td>
+          <td>452496</td>
+          <td>343.93411</td>
+        </tr>
+        <tr>
+          <td>203850293</td>
+          <td>Turist Rehberliği (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>18, 21, 64</td>
+          <td>1733971</td>
+          <td>245.35816</td>
+        </tr>
+        <tr>
+          <td>203851467</td>
+          <td>Turist Rehberliği (Uzaktan Öğretim) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>26</td>
+          <td>4.0</td>
+          <td>1.0</td>
+          <td>7, 18, 21, 64</td>
+          <td>247856</td>
+          <td>383.28856</td>
+        </tr>
+        <tr>
+          <td>203851767</td>
+          <td>Turist Rehberliği (Uzaktan Öğretim) (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>170</td>
+          <td></td>
+          <td></td>
+          <td>7, 18, 21, 64</td>
+          <td>1615937</td>
+          <td>252.12405</td>
+        </tr>
+        <tr>
+          <td>203850884</td>
+          <td>Uçak Teknolojisi (Ücretli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 22, 24, 34, 64</td>
+          <td>1180958</td>
+          <td>278.80866</td>
+        </tr>
+        <tr>
+          <td>203850963</td>
+          <td>Uçak Teknolojisi (İstanbul) (Ücretli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>24</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 22, 24, 34, 64</td>
+          <td>671187</td>
+          <td>318.35573</td>
+        </tr>
+        <tr>
+          <td>203850893</td>
+          <td>Uçak Teknolojisi (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>293439</td>
+          <td>372.27954</td>
+        </tr>
+        <tr>
+          <td>203850972</td>
+          <td>Uçak Teknolojisi (İstanbul) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>7</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>175186</td>
+          <td>405.75286</td>
+        </tr>
+        <tr>
+          <td>203850918</td>
+          <td>Uçak Teknolojisi (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>34</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>762962</td>
+          <td>309.89222</td>
+        </tr>
+        <tr>
+          <td>203851194</td>
+          <td>Uçak Teknolojisi (İstanbul) (%25 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>23</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>424734</td>
+          <td>348.04508</td>
+        </tr>
+        <tr>
+          <td>203851616</td>
+          <td>Uçuş Harekat Yöneticiliği (İstanbul) (Burslu)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>10</td>
+          <td>2.0</td>
+          <td>1.0</td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>391005</td>
+          <td>353.44951</td>
+        </tr>
+        <tr>
+          <td>203851834</td>
+          <td>Uçuş Harekat Yöneticiliği (İstanbul) (%50 İndirimli)</td>
+          <td>2</td>
+          <td>TYT</td>
+          <td>68</td>
+          <td></td>
+          <td></td>
+          <td>10, 18, 21, 22, 24, 34, 64</td>
+          <td>1087247</td>
+          <td>285.08906</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+
+</html>
